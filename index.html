@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Grup Inmobiliaria — Vende o Alquila tu Piso en Barcelona y L'Hospitalet | Tasación Gratuita</title>
+<meta name="description" content="Urban Grup Inmobiliaria: expertos en venta y alquiler de pisos en L'Hospitalet, Cornellà, Sabadell, Sant Boi y 27 municipios del área de Barcelona. Tasación gratuita, sin complicaciones. Llama al 93 510 08 08.">
+<meta name="keywords" content="inmobiliaria L'Hospitalet de Llobregat, vender piso Barcelona, alquilar piso Barcelona, tasación gratuita, inmobiliaria Cornellà, vender piso Sabadell">
+<link rel="canonical" href="https://www.urbangrup.es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:     #0E1219;
+  --dark:    #141B25;
+  --slate:   #1C2636;
+  --panel:   #222E3E;
+  --card:    #263244;
+  --copper:  #C07A38;
+  --amber:   #D8923E;
+  --light-c: #E8A84C;
+  --cream:   #F8F3EC;
+  --warm:    #F0E8DA;
+  --white:   #FFFFFF;
+  --silver:  #8796AA;
+  --muted:   #566070;
+  --green:   #2A7D58;
+  --border:  rgba(192,122,56,.2);
+  --border2: rgba(255,255,255,.1);
+  --r:  10px;
+  --r2: 20px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; line-height: 1.6; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 2px; }
+
+.container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+/* ── REVEAL ── */
+[data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+[data-reveal="left"]  { transform: translateX(-50px); }
+[data-reveal="right"] { transform: translateX(50px); }
+[data-reveal="scale"] { transform: scale(.88); opacity: 0; }
+[data-reveal="up2"]   { transform: translateY(60px); }
+[data-d="1"] { transition-delay: .08s; }
+[data-d="2"] { transition-delay: .16s; }
+[data-d="3"] { transition-delay: .24s; }
+[data-d="4"] { transition-delay: .32s; }
+[data-d="5"] { transition-delay: .40s; }
+[data-d="6"] { transition-delay: .48s; }
+[data-d="7"] { transition-delay: .56s; }
+[data-reveal].visible { opacity: 1; transform: none; }
+
+/* ── NAV ── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 0; transition: all .4s ease;
+}
+#nav.scrolled {
+  background: rgba(14,18,25,.95); backdrop-filter: blur(16px);
+  padding: 13px 0; box-shadow: 0 4px 40px rgba(0,0,0,.35);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav-logo { text-decoration: none; display: flex; flex-direction: column; gap: 1px; }
+.nav-logo-main { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--white); letter-spacing: -.01em; }
+.nav-logo-main span { color: var(--copper); }
+.nav-logo-sub { font-size: .62rem; color: rgba(255,255,255,.45); letter-spacing: .18em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 26px; align-items: center; }
+.nav-links a { font-size: .82rem; font-weight: 500; color: rgba(255,255,255,.72); text-decoration: none; transition: color .2s; letter-spacing: .01em; }
+.nav-links a:hover { color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-tel { font-size: .82rem; font-weight: 700; color: var(--light-c); text-decoration: none; letter-spacing: .02em; transition: color .2s; }
+.nav-tel:hover { color: var(--white); }
+.btn-nav {
+  background: var(--copper); color: var(--white);
+  font-weight: 700; font-size: .78rem; padding: 10px 22px;
+  border-radius: 6px; text-decoration: none; letter-spacing: .05em; text-transform: uppercase;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.btn-nav:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,122,56,.4); }
+
+/* hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: .3s; }
+.mob-nav { display: none; position: fixed; inset: 0; background: rgba(14,18,25,.98); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.mob-nav.open { display: flex; }
+.mob-nav a { font-size: 1.4rem; font-weight: 700; color: var(--white); text-decoration: none; transition: color .2s; }
+.mob-nav a:hover { color: var(--copper); }
+.mob-close { position: absolute; top: 22px; right: 26px; font-size: 2.2rem; color: var(--white); background: none; border: none; cursor: pointer; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100svh; display: flex; align-items: center;
+  padding: 130px 0 100px;
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 50%, rgba(192,122,56,.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, rgba(42,125,88,.08) 0%, transparent 50%),
+    linear-gradient(150deg, var(--ink) 0%, var(--dark) 45%, #172030 100%);
+  position: relative; overflow: hidden;
+}
+.hero-bg-text {
+  position: absolute; bottom: -60px; right: -40px;
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(120px, 18vw, 220px); font-weight: 700;
+  color: rgba(255,255,255,.025); line-height: 1; pointer-events: none; user-select: none;
+  letter-spacing: -.03em;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(192,122,56,.025) 80px, rgba(192,122,56,.025) 81px),
+              repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(192,122,56,.025) 80px, rgba(192,122,56,.025) 81px);
+  pointer-events: none;
+}
+#hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 140px;
+  background: linear-gradient(transparent, var(--cream));
+  pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 460px; gap: 56px; align-items: center; position: relative; z-index: 1; }
+.hero-copy { display: flex; flex-direction: column; gap: 24px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(192,122,56,.12); border: 1px solid rgba(192,122,56,.3);
+  border-radius: 30px; padding: 7px 18px;
+  font-size: .75rem; font-weight: 700; color: var(--light-c); letter-spacing: .1em; text-transform: uppercase;
+  width: fit-content;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--copper); }
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 700;
+  font-size: clamp(3rem, 5.5vw, 5.2rem); line-height: 1.04; color: var(--white);
+}
+.hero-h1 em { color: var(--copper); font-style: italic; display: block; }
+.hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.68); line-height: 1.78; max-width: 500px; font-weight: 400; }
+.hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+.h-stat { display: flex; flex-direction: column; gap: 3px; }
+.h-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--copper); line-height: 1; }
+.h-stat-label { font-size: .72rem; color: rgba(255,255,255,.5); letter-spacing: .06em; text-transform: uppercase; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--copper); color: var(--white);
+  font-weight: 700; font-size: .92rem; padding: 16px 32px; border-radius: 8px;
+  text-decoration: none; letter-spacing: .02em;
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.btn-primary:hover { background: var(--amber); transform: translateY(-3px); box-shadow: 0 14px 38px rgba(192,122,56,.45); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: rgba(255,255,255,.85);
+  font-weight: 600; font-size: .9rem; padding: 15px 28px; border-radius: 8px;
+  text-decoration: none; border: 1px solid rgba(255,255,255,.25);
+  transition: all .25s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.55); color: var(--white); }
+
+/* HERO CARD */
+.hero-form-card {
+  background: rgba(255,255,255,.07); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.13); border-radius: var(--r2);
+  padding: 36px 30px; display: flex; flex-direction: column; gap: 20px;
+}
+.hfc-head { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; color: var(--white); line-height: 1.25; }
+.hfc-head span { color: var(--copper); font-style: italic; }
+.hfc-sub { font-size: .82rem; color: rgba(255,255,255,.55); line-height: 1.6; margin-top: -10px; }
+.fg { display: flex; flex-direction: column; gap: 6px; }
+.fl { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.fi, .fsel, .fta {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 7px; padding: 12px 15px; color: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .88rem; width: 100%;
+  transition: border-color .2s, background .2s; outline: none;
+}
+.fi::placeholder, .fta::placeholder { color: rgba(255,255,255,.3); }
+.fi:focus, .fsel:focus, .fta:focus { border-color: var(--copper); background: rgba(255,255,255,.12); }
+.fsel option { background: var(--slate); color: var(--white); }
+.fta { resize: none; height: 72px; }
+.btn-form {
+  background: var(--copper); color: var(--white);
+  font-weight: 800; font-size: .88rem; padding: 15px;
+  border-radius: 7px; border: none; cursor: pointer;
+  letter-spacing: .05em; text-transform: uppercase; width: 100%;
+  transition: background .25s, transform .2s, box-shadow .2s;
+}
+.btn-form:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(192,122,56,.4); }
+.form-ok { display: none; text-align: center; background: rgba(42,125,88,.15); border: 1px solid rgba(42,125,88,.35); border-radius: 8px; padding: 14px; color: #5FD9A0; font-size: .88rem; }
+.fn { font-size: .71rem; color: rgba(255,255,255,.35); text-align: center; }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--copper); overflow: hidden; padding: 13px 0;
+}
+.ticker-track { display: flex; animation: ticker 48s linear infinite; width: max-content; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ti { display: inline-flex; align-items: center; gap: 8px; padding: 0 30px; white-space: nowrap; flex-shrink: 0; font-size: .82rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.9); }
+.ti-sep { color: rgba(255,255,255,.4); }
+
+/* ── SECTIONS ── */
+section { padding: 100px 0; }
+.eyebrow {
+  font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--copper); display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--copper); border-radius: 1px; }
+.title-serif {
+  font-family: 'Cormorant Garamond', serif; font-weight: 700;
+  font-size: clamp(2.2rem, 3.8vw, 3.5rem); line-height: 1.06; margin-bottom: 18px;
+}
+.title-serif em { color: var(--copper); font-style: italic; }
+.title-serif.light { color: var(--white); }
+.title-serif.light em { color: var(--light-c); }
+.sub { font-size: .97rem; color: var(--muted); line-height: 1.78; max-width: 580px; }
+.sub.light { color: rgba(255,255,255,.65); }
+
+/* ── PROPIETARIOS ── */
+#propietarios { background: var(--ink); position: relative; overflow: hidden; }
+#propietarios::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse 60% 70% at 100% 50%, rgba(192,122,56,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.prop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.prop-copy { display: flex; flex-direction: column; gap: 22px; }
+.prop-pain {
+  background: rgba(255,255,255,.04); border-left: 3px solid var(--copper);
+  border-radius: 0 var(--r) var(--r) 0; padding: 20px 24px; margin-top: 4px;
+}
+.prop-pain p { font-size: .9rem; color: rgba(255,255,255,.65); line-height: 1.7; font-style: italic; }
+.prop-pain p strong { color: var(--light-c); }
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+.check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: .9rem; color: rgba(255,255,255,.8); line-height: 1.5; }
+.check-list li::before {
+  content: '✓'; background: var(--copper); color: var(--white);
+  width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+}
+.prop-visual { display: flex; flex-direction: column; gap: 16px; }
+.pv-card {
+  background: var(--slate); border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r2); padding: 28px; display: flex; gap: 20px;
+  transition: border-color .3s, transform .3s;
+}
+.pv-card:hover { border-color: var(--border); transform: translateX(6px); }
+.pvc-icon { font-size: 2rem; flex-shrink: 0; margin-top: 3px; }
+.pvc-title { font-weight: 700; font-size: .95rem; color: var(--white); margin-bottom: 8px; }
+.pvc-desc { font-size: .83rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+.pv-cta {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(192,122,56,.1); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px 22px; margin-top: 6px;
+}
+.pv-cta-text { font-size: .83rem; color: var(--light-c); font-weight: 600; flex: 1; line-height: 1.4; }
+.pv-cta-arrow { color: var(--copper); font-size: 1.5rem; flex-shrink: 0; }
+
+/* ── SERVICIOS ── */
+#servicios {
+  background: var(--cream);
+  position: relative;
+}
+.servicios-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+.servicio-card {
+  background: var(--white); border-radius: var(--r2);
+  overflow: hidden; position: relative;
+  box-shadow: 0 4px 30px rgba(14,18,25,.08);
+  transition: transform .35s, box-shadow .35s;
+}
+.servicio-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(14,18,25,.15); }
+.sc-header {
+  padding: 40px 36px 32px;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--slate) 100%);
+  position: relative; overflow: hidden;
+}
+.sc-header::before {
+  content: '';
+  position: absolute; bottom: -30px; right: -30px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(192,122,56,.12);
+}
+.sc-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700;
+  color: rgba(255,255,255,.06); position: absolute; top: 10px; right: 20px;
+  line-height: 1;
+}
+.sc-icon { font-size: 2.5rem; margin-bottom: 16px; position: relative; z-index: 1; }
+.sc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--white); line-height: 1.2; position: relative; z-index: 1; }
+.sc-tag {
+  display: inline-block; background: var(--border); border: 1px solid var(--border);
+  border-radius: 20px; padding: 4px 14px; font-size: .7rem; font-weight: 700;
+  color: var(--light-c); letter-spacing: .08em; text-transform: uppercase; margin-top: 10px;
+  position: relative; z-index: 1;
+}
+.sc-body { padding: 32px 36px; display: flex; flex-direction: column; gap: 16px; }
+.sc-desc { font-size: .9rem; color: var(--muted); line-height: 1.75; }
+.sc-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.sc-list li { display: flex; gap: 10px; font-size: .85rem; color: var(--ink); line-height: 1.45; }
+.sc-list li::before { content: '→'; color: var(--copper); font-weight: 700; flex-shrink: 0; }
+.sc-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--copper); font-weight: 700; font-size: .85rem; text-decoration: none;
+  transition: gap .2s, color .2s; margin-top: 4px;
+}
+.sc-cta:hover { gap: 12px; color: var(--amber); }
+
+/* ── PROCESO ── */
+#proceso { background: var(--dark); }
+.proceso-header { text-align: center; max-width: 640px; margin: 0 auto 70px; }
+.proceso-steps { position: relative; }
+.proceso-line {
+  position: absolute; top: 52px; left: calc(10% + 26px); right: calc(10% + 26px);
+  height: 1px; background: linear-gradient(90deg, var(--copper), var(--amber), var(--copper));
+  opacity: .3;
+}
+.steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; position: relative; z-index: 1; }
+.step-item { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12px; }
+.step-circle {
+  width: 104px; height: 104px; border-radius: 50%;
+  background: var(--slate); border: 2px solid rgba(255,255,255,.1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  margin-bottom: 24px; position: relative; z-index: 1;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.step-item:hover .step-circle { background: var(--copper); border-color: var(--copper); transform: scale(1.08); }
+.step-icon { font-size: 1.8rem; line-height: 1; }
+.step-n { font-size: .65rem; font-weight: 700; color: rgba(255,255,255,.4); letter-spacing: .1em; }
+.step-item:hover .step-n { color: rgba(255,255,255,.8); }
+.step-title { font-weight: 700; font-size: .88rem; color: var(--white); margin-bottom: 8px; line-height: 1.3; }
+.step-desc { font-size: .78rem; color: rgba(255,255,255,.5); line-height: 1.65; }
+
+/* ── NUMEROS ── */
+#numeros {
+  background: var(--copper);
+  padding: 72px 0;
+}
+.num-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.num-item {
+  text-align: center; padding: 24px 20px;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+.num-item:last-child { border-right: none; }
+.num-val {
+  font-family: 'Cormorant Garamond', serif; font-size: 3.6rem; font-weight: 700;
+  color: var(--white); line-height: 1; margin-bottom: 8px;
+}
+.num-label { font-size: .82rem; color: rgba(255,255,255,.8); font-weight: 600; line-height: 1.4; }
+.num-sub { font-size: .72rem; color: rgba(255,255,255,.6); margin-top: 3px; }
+
+/* ── TESTIMONIOS ── */
+#testimonios { background: var(--ink); position: relative; overflow: hidden; }
+#testimonios::before {
+  content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 500px; font-weight: 700;
+  color: rgba(255,255,255,.02); position: absolute; top: -120px; left: 50%;
+  transform: translateX(-50%); line-height: 1; pointer-events: none;
+}
+.testi-header { text-align: center; max-width: 620px; margin: 0 auto 64px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.testi-card {
+  background: var(--slate); border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r2); padding: 32px 28px;
+  display: flex; flex-direction: column; gap: 0;
+  transition: transform .35s, border-color .35s, box-shadow .35s;
+  position: relative; overflow: hidden;
+}
+.testi-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--copper), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.testi-card:hover { transform: translateY(-7px); border-color: rgba(192,122,56,.3); box-shadow: 0 22px 55px rgba(0,0,0,.4); }
+.testi-card:hover::before { opacity: 1; }
+.testi-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+.testi-stars span { color: var(--copper); font-size: 1rem; }
+.testi-q { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--copper); opacity: .5; line-height: .8; margin-bottom: 12px; }
+.testi-text { font-size: .88rem; color: rgba(255,255,255,.7); line-height: 1.78; flex: 1; font-style: italic; margin-bottom: 24px; }
+.testi-author { display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(255,255,255,.07); padding-top: 20px; }
+.testi-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--copper), var(--amber));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1rem; color: var(--white); flex-shrink: 0;
+}
+.testi-name { font-weight: 700; font-size: .9rem; color: var(--white); }
+.testi-role { font-size: .75rem; color: rgba(255,255,255,.45); margin-top: 2px; }
+.testi-badge {
+  margin-left: auto; background: rgba(192,122,56,.12); border: 1px solid var(--border);
+  border-radius: 20px; padding: 4px 10px; font-size: .68rem; color: var(--light-c); font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── EMPRESA ── */
+#empresa { background: var(--cream); }
+.empresa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.empresa-visual { position: relative; }
+.empresa-frame {
+  background: linear-gradient(135deg, var(--slate) 0%, var(--dark) 100%);
+  border-radius: var(--r2); height: 480px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08); position: relative;
+}
+.empresa-frame::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 40% 40%, rgba(192,122,56,.15) 0%, transparent 55%);
+}
+.empresa-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; }
+.empresa-logo-big { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: rgba(255,255,255,.08); line-height: 1; margin-bottom: auto; padding-top: 36px; }
+.empresa-quote {
+  background: rgba(192,122,56,.1); border-left: 3px solid var(--copper);
+  border-radius: 0 var(--r) var(--r) 0; padding: 20px 22px;
+}
+.empresa-quote p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: rgba(255,255,255,.85); line-height: 1.5; }
+.empresa-float {
+  position: absolute; top: 28px; right: -24px;
+  background: var(--copper); border-radius: var(--r);
+  padding: 18px 20px; text-align: center;
+  box-shadow: 0 8px 32px rgba(192,122,56,.4);
+}
+.empresa-float-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--white); line-height: 1; }
+.empresa-float-txt { font-size: .68rem; color: rgba(255,255,255,.8); text-transform: uppercase; letter-spacing: .1em; margin-top: 3px; }
+.empresa-copy { display: flex; flex-direction: column; gap: 22px; }
+.empresa-values { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.ev-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px 20px; background: var(--white); border-radius: var(--r);
+  border: 1px solid rgba(14,18,25,.08);
+  transition: border-color .3s, box-shadow .3s;
+}
+.ev-item:hover { border-color: var(--border); box-shadow: 0 6px 22px rgba(192,122,56,.1); }
+.ev-icon { font-size: 1.5rem; flex-shrink: 0; }
+.ev-title { font-weight: 700; font-size: .9rem; color: var(--ink); margin-bottom: 4px; }
+.ev-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+/* ── ZONAS ── */
+#zonas { background: var(--dark); position: relative; overflow: hidden; }
+#zonas::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(192,122,56,.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+.zonas-header { text-align: center; max-width: 600px; margin: 0 auto 56px; }
+.zonas-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
+  margin-bottom: 36px;
+}
+.zona-pill {
+  background: var(--slate); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px; padding: 13px 16px;
+  display: flex; align-items: center; gap: 10px;
+  transition: background .25s, border-color .25s, transform .25s;
+  cursor: default;
+}
+.zona-pill:hover { background: rgba(192,122,56,.1); border-color: var(--border); transform: translateY(-3px); }
+.zona-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--copper); flex-shrink: 0; }
+.zona-name-txt { font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.8); }
+.zonas-note {
+  text-align: center; padding: 22px;
+  background: rgba(192,122,56,.08); border: 1px solid var(--border);
+  border-radius: var(--r); max-width: 640px; margin: 0 auto;
+}
+.zonas-note p { font-size: .88rem; color: rgba(255,255,255,.65); }
+.zonas-note p strong { color: var(--light-c); }
+
+/* ── CTA BAND ── */
+#cta-band {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--ink) 0%, #1A2030 50%, var(--ink) 100%);
+  position: relative; overflow: hidden;
+}
+#cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(192,122,56,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-band-inner { text-align: center; max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-band-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 18px; }
+.cta-band-title em { color: var(--copper); font-style: italic; }
+.cta-band-sub { font-size: .98rem; color: rgba(255,255,255,.65); line-height: 1.7; margin-bottom: 32px; }
+.cta-band-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-white {
+  background: var(--white); color: var(--ink);
+  font-weight: 800; font-size: .9rem; padding: 16px 34px; border-radius: 8px; text-decoration: none;
+  transition: transform .25s, box-shadow .25s;
+}
+.btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.25); }
+.btn-tel-cta {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(192,122,56,.15); border: 1px solid var(--border);
+  color: var(--light-c); font-weight: 700; font-size: .9rem;
+  padding: 15px 30px; border-radius: 8px; text-decoration: none;
+  transition: background .25s;
+}
+.btn-tel-cta:hover { background: rgba(192,122,56,.25); color: var(--white); }
+
+/* ── CONTACTO ── */
+#contacto { background: var(--dark); }
+.contacto-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; margin-top: 56px; }
+.contacto-info { display: flex; flex-direction: column; gap: 18px; }
+.ci-card {
+  background: var(--slate); border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r); padding: 22px 24px;
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: border-color .3s;
+}
+.ci-card:hover { border-color: var(--border); }
+.ci-ico {
+  width: 44px; height: 44px; background: rgba(192,122,56,.12); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+}
+.ci-lbl { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--copper); margin-bottom: 5px; }
+.ci-val { font-size: .9rem; color: rgba(255,255,255,.75); line-height: 1.55; }
+.ci-val a { color: rgba(255,255,255,.75); text-decoration: none; transition: color .2s; }
+.ci-val a:hover { color: var(--light-c); }
+
+/* FORM */
+.contacto-form {
+  background: var(--slate); border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r2); padding: 38px 34px;
+}
+.cf-title { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: var(--white); margin-bottom: 24px; line-height: 1.25; }
+.cf-title em { color: var(--copper); font-style: italic; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,.07); padding: 52px 0 28px; }
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 44px; }
+.footer-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--white); margin-bottom: 12px; }
+.footer-logo span { color: var(--copper); }
+.footer-desc { font-size: .83rem; color: rgba(255,255,255,.45); line-height: 1.75; max-width: 240px; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center; font-size: .85rem;
+  text-decoration: none; transition: background .2s, border-color .2s;
+}
+.footer-social a:hover { background: rgba(192,122,56,.2); border-color: var(--border); }
+.footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--copper); margin-bottom: 16px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: .83rem; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: .76rem; color: rgba(255,255,255,.3); }
+.footer-legal { display: flex; gap: 18px; }
+.footer-legal a { font-size: .76rem; color: rgba(255,255,255,.3); text-decoration: none; transition: color .2s; }
+.footer-legal a:hover { color: rgba(255,255,255,.65); }
+
+/* ── FLOAT ── */
+.float-wrap { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+.float-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--copper); color: var(--white);
+  font-weight: 700; font-size: .83rem; padding: 13px 22px;
+  border-radius: 50px; text-decoration: none;
+  box-shadow: 0 8px 30px rgba(192,122,56,.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity .4s, transform .4s, box-shadow .25s;
+  transform: translateY(16px);
+}
+.float-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.float-btn:hover { transform: translateY(-3px) !important; box-shadow: 0 14px 40px rgba(192,122,56,.6); }
+.fp { width: 9px; height: 9px; border-radius: 50%; background: #5FD9A0; animation: fp 2s ease infinite; }
+@keyframes fp { 0%,100%{box-shadow:0 0 0 0 rgba(95,217,160,.5);}50%{box-shadow:0 0 0 6px rgba(95,217,160,0);} }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .prop-grid { grid-template-columns: 1fr; gap: 48px; }
+  .empresa-grid { grid-template-columns: 1fr; gap: 48px; }
+  .empresa-frame { height: 320px; }
+  .empresa-float { display: none; }
+  .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .proceso-line { display: none; }
+  .contacto-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .servicios-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .num-grid { grid-template-columns: 1fr 1fr; }
+  .num-item:nth-child(2) { border-right: none; }
+  .num-item { border-bottom: 1px solid rgba(255,255,255,.1); }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .zonas-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .nav-links, .nav-right { display: none; }
+  .hamburger { display: flex; }
+  .cf-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .steps-grid { grid-template-columns: 1fr; }
+  .hero-h1 { font-size: 2.8rem; }
+  .hero-ctas { flex-direction: column; }
+  .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-close" id="mobClose">×</button>
+  <a href="#propietarios" onclick="closeMob()">Para propietarios</a>
+  <a href="#servicios" onclick="closeMob()">Servicios</a>
+  <a href="#empresa" onclick="closeMob()">Empresa</a>
+  <a href="#zonas" onclick="closeMob()">Zonas</a>
+  <a href="#contacto" onclick="closeMob()">Contacto</a>
+  <a href="tel:935100808" style="color:var(--copper); font-size:1.1rem;">📞 93 510 08 08</a>
+  <a href="#contacto" onclick="closeMob()" style="background:var(--copper);color:var(--white);padding:13px 30px;border-radius:8px;">Tasación Gratuita</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-main">Urban<span>Grup</span></span>
+        <span class="nav-logo-sub">Inmobiliaria · Barcelona</span>
+      </a>
+      <div class="nav-links">
+        <a href="#propietarios">Propietarios</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#zonas">Zonas</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="nav-right">
+        <a href="tel:935100808" class="nav-tel">📞 93 510 08 08</a>
+        <a href="#contacto" class="btn-nav">Tasación Gratuita</a>
+      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Inmobiliaria Urban Grup — Vende o alquila tu piso en Barcelona">
+  <div class="hero-bg-text" aria-hidden="true">URBAN</div>
+  <div class="container">
+    <div class="hero-grid">
+      <!-- COPY -->
+      <div class="hero-copy" data-reveal>
+        <div class="hero-tag">Inmobiliaria en L'Hospitalet &amp; Barcelona</div>
+        <h1 class="hero-h1">
+          Tu piso merece<br>
+          <em>el mejor precio</em>
+        </h1>
+        <p class="hero-sub">En Urban Grup llevamos tu propiedad al mercado con una estrategia real, presencia en todos los portales y un equipo dedicado a cerrar la venta o el alquiler en el menor tiempo posible.</p>
+        <div class="hero-stats">
+          <div class="h-stat">
+            <div class="h-stat-num" data-count="27">0</div>
+            <div class="h-stat-label">Municipios cubiertos</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num" data-count="15">0</div>
+            <div class="h-stat-label">Tipos de inmueble</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">100<span style="font-size:1rem;">%</span></div>
+            <div class="h-stat-label">Tasación gratuita</div>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="#contacto" class="btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Solicitar tasación gratuita
+          </a>
+          <a href="#servicios" class="btn-ghost">Ver cómo trabajamos →</a>
+        </div>
+      </div>
+      <!-- FORM -->
+      <div class="hero-form-card" data-reveal="right">
+        <div class="hfc-head">Valora tu propiedad<br><span>ahora mismo</span></div>
+        <div class="hfc-sub">Sin costes. Sin compromisos. Te respondemos en menos de 24h.</div>
+        <form id="heroForm" onsubmit="sendForm(event,'heroOk')">
+          <div class="fg" style="margin-bottom:12px;">
+            <label class="fl">Nombre y apellidos</label>
+            <input type="text" class="fi" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="fg" style="margin-bottom:12px;">
+            <label class="fl">Teléfono</label>
+            <input type="tel" class="fi" placeholder="6XX XXX XXX" required>
+          </div>
+          <div class="fg" style="margin-bottom:12px;">
+            <label class="fl">¿Qué necesitas?</label>
+            <select class="fsel">
+              <option value="">Selecciona una opción</option>
+              <option>Quiero vender mi piso</option>
+              <option>Quiero alquilar mi piso</option>
+              <option>Busco piso para comprar</option>
+              <option>Busco piso de alquiler</option>
+              <option>Otra consulta</option>
+            </select>
+          </div>
+          <div class="fg" style="margin-bottom:16px;">
+            <label class="fl">Dirección aproximada</label>
+            <input type="text" class="fi" placeholder="Ej: Carrer de la Florida, L'Hospitalet">
+          </div>
+          <button type="submit" class="btn-form">Quiero mi tasación gratuita →</button>
+          <div class="form-ok" id="heroOk" style="margin-top:10px;">✓ Recibido — te contactamos en menos de 24h.</div>
+          <p class="fn" style="margin-top:10px;">Sin coste · Sin compromiso · 100% confidencial</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ti">🏠 Vende tu piso en Barcelona <span class="ti-sep">◆</span></span>
+    <span class="ti">📍 27 municipios del área metropolitana <span class="ti-sep">◆</span></span>
+    <span class="ti">🔑 Alquiler con gestión completa <span class="ti-sep">◆</span></span>
+    <span class="ti">📊 Tasación gratuita sin compromiso <span class="ti-sep">◆</span></span>
+    <span class="ti">⚡ Respuesta en menos de 24 horas <span class="ti-sep">◆</span></span>
+    <span class="ti">🤝 Compradores activos en tu zona <span class="ti-sep">◆</span></span>
+    <span class="ti">📋 Tramitamos toda la documentación <span class="ti-sep">◆</span></span>
+    <span class="ti">🏠 Vende tu piso en Barcelona <span class="ti-sep">◆</span></span>
+    <span class="ti">📍 27 municipios del área metropolitana <span class="ti-sep">◆</span></span>
+    <span class="ti">🔑 Alquiler con gestión completa <span class="ti-sep">◆</span></span>
+    <span class="ti">📊 Tasación gratuita sin compromiso <span class="ti-sep">◆</span></span>
+    <span class="ti">⚡ Respuesta en menos de 24 horas <span class="ti-sep">◆</span></span>
+    <span class="ti">🤝 Compradores activos en tu zona <span class="ti-sep">◆</span></span>
+    <span class="ti">📋 Tramitamos toda la documentación <span class="ti-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- PROPIETARIOS -->
+<section id="propietarios" aria-label="Servicios para propietarios que quieren vender o alquilar su piso">
+  <div class="container">
+    <div class="prop-grid">
+      <div class="prop-copy" data-reveal="left">
+        <div class="eyebrow">Para propietarios</div>
+        <h2 class="title-serif">Vende o alquila tu piso<br>sin <em>complicaciones</em></h2>
+        <p class="sub">Sabemos que poner una propiedad en el mercado puede ser abrumador: trámites, visitas, negociaciones, documentación… En Urban Grup lo gestionamos todo para que tú solo tengas que tomar decisiones informadas.</p>
+        <div class="prop-pain">
+          <p>¿Llevas meses con el piso sin vender? ¿Has tenido visitas pero ninguna oferta seria? <strong>El problema casi siempre está en la estrategia de precio y difusión — no en tu propiedad.</strong></p>
+        </div>
+        <ul class="check-list">
+          <li>Tasación profesional y gratuita basada en datos reales del mercado</li>
+          <li>Publicación en Idealista, Fotocasa, Habitaclia y +15 portales</li>
+          <li>Fotografía profesional y descripción optimizada de tu inmueble</li>
+          <li>Filtrado y cualificación de compradores o inquilinos</li>
+          <li>Negociación experta para maximizar el precio final</li>
+          <li>Gestión completa de contratos, documentación e impuestos</li>
+        </ul>
+        <a href="#contacto" class="btn-primary" style="width:fit-content;">Empezar ahora — es gratis →</a>
+      </div>
+      <div class="prop-visual" data-reveal="right">
+        <div class="pv-card">
+          <div class="pvc-icon">🏡</div>
+          <div>
+            <div class="pvc-title">Tasación gratuita basada en el mercado real</div>
+            <div class="pvc-desc">No usamos calculadoras automáticas. Un agente visita tu propiedad, analiza ventas recientes en tu zona y te da un precio real y argumentado.</div>
+          </div>
+        </div>
+        <div class="pv-card">
+          <div class="pvc-icon">📣</div>
+          <div>
+            <div class="pvc-title">Máxima visibilidad en todos los portales</div>
+            <div class="pvc-desc">Tu propiedad aparece en Idealista, Fotocasa, Habitaclia, pisos.com y más de 15 canales activos. Más visibilidad = más compradores = mejor precio.</div>
+          </div>
+        </div>
+        <div class="pv-card">
+          <div class="pvc-icon">🔍</div>
+          <div>
+            <div class="pvc-title">Compradores ya activos en tu zona</div>
+            <div class="pvc-desc">Contamos con una base de clientes compradores en búsqueda activa. En muchos casos, el primer comprador llega antes de publicar en portales.</div>
+          </div>
+        </div>
+        <div class="pv-cta">
+          <div class="pv-cta-text">¿Cuánto vale tu piso hoy?<br>Descúbrelo gratis en 24h.</div>
+          <a href="#contacto" class="pv-cta-arrow">→</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" aria-label="Servicios de compraventa y alquiler de inmuebles en Barcelona">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Qué hacemos</div>
+      <h2 class="title-serif">Dos servicios, <em>una sola misión</em></h2>
+      <p class="sub" style="margin:0 auto;">Tanto si quieres vender como si quieres alquilar, tenemos un proceso específico y probado para cada operación.</p>
+    </div>
+    <div class="servicios-grid">
+      <article class="servicio-card" data-reveal="left">
+        <div class="sc-header">
+          <div class="sc-num">01</div>
+          <div class="sc-icon">🏠</div>
+          <div class="sc-title">Vende tu<br>Inmueble</div>
+          <div class="sc-tag">Compraventa</div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Vendemos tu piso al mejor precio posible y en el menor tiempo. Nuestro proceso está diseñado para maximizar el valor de tu propiedad y minimizar el tiempo que pasas en el mercado.</p>
+          <ul class="sc-list">
+            <li>Tasación gratuita con datos de mercado actualizados</li>
+            <li>Reportaje fotográfico profesional incluido</li>
+            <li>Publicación en +15 portales inmobiliarios</li>
+            <li>Gestión y filtrado de visitas</li>
+            <li>Negociación y cierre de la operación</li>
+            <li>Tramitación completa hasta notaría</li>
+          </ul>
+          <a href="#contacto" class="sc-cta">Vender mi propiedad →</a>
+        </div>
+      </article>
+      <article class="servicio-card" data-reveal="right">
+        <div class="sc-header" style="background:linear-gradient(135deg,#1C2A1A 0%, #1A2A20 100%);">
+          <div class="sc-num">02</div>
+          <div class="sc-icon">🔑</div>
+          <div class="sc-title">Alquila tu<br>Inmueble</div>
+          <div class="sc-tag" style="background:rgba(42,125,88,.2);border-color:rgba(42,125,88,.4);color:#6DD9A0;">Alquiler</div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Encuentra al inquilino ideal y despreocúpate de la gestión. Analizamos la solvencia de cada candidato y gestionamos el contrato para que tu inversión esté protegida desde el primer día.</p>
+          <ul class="sc-list">
+            <li>Valoración del precio óptimo de alquiler</li>
+            <li>Publicación y difusión en portales especializados</li>
+            <li>Selección y verificación de inquilinos</li>
+            <li>Redacción y gestión del contrato de arrendamiento</li>
+            <li>Gestión de fianza y depósitos</li>
+            <li>Acompañamiento en todo el proceso</li>
+          </ul>
+          <a href="#contacto" class="sc-cta">Alquilar mi propiedad →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" aria-label="Cómo vendemos tu piso — proceso paso a paso">
+  <div class="container">
+    <div class="proceso-header" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Transparencia total</div>
+      <h2 class="title-serif light">Así vendemos tu piso,<br><em>paso a paso</em></h2>
+      <p class="sub light" style="margin:0 auto;">Sin sorpresas, sin letra pequeña. Cada fase tiene un objetivo claro y tú estarás informado en todo momento.</p>
+    </div>
+    <div class="proceso-steps">
+      <div class="proceso-line"></div>
+      <div class="steps-grid">
+        <div class="step-item" data-reveal data-d="1">
+          <div class="step-circle"><div class="step-icon">📋</div><div class="step-n">PASO 01</div></div>
+          <div class="step-title">Tasación gratuita</div>
+          <div class="step-desc">Visitamos tu propiedad y analizamos el mercado local para darte un precio real y competitivo sin ningún coste.</div>
+        </div>
+        <div class="step-item" data-reveal data-d="2">
+          <div class="step-circle"><div class="step-icon">📸</div><div class="step-n">PASO 02</div></div>
+          <div class="step-title">Preparación y difusión</div>
+          <div class="step-desc">Fotografía profesional, descripción optimizada y publicación simultánea en todos los portales inmobiliarios.</div>
+        </div>
+        <div class="step-item" data-reveal data-d="3">
+          <div class="step-circle"><div class="step-icon">👥</div><div class="step-n">PASO 03</div></div>
+          <div class="step-title">Visitas cualificadas</div>
+          <div class="step-desc">Filtramos a los interesados para que solo visiten tu piso compradores reales con capacidad económica demostrada.</div>
+        </div>
+        <div class="step-item" data-reveal data-d="4">
+          <div class="step-circle"><div class="step-icon">🤝</div><div class="step-n">PASO 04</div></div>
+          <div class="step-title">Negociación experta</div>
+          <div class="step-desc">Negociamos en tu nombre para conseguir el mejor precio posible y las condiciones más favorables para ti.</div>
+        </div>
+        <div class="step-item" data-reveal data-d="5">
+          <div class="step-circle"><div class="step-icon">✅</div><div class="step-n">PASO 05</div></div>
+          <div class="step-title">Cierre y notaría</div>
+          <div class="step-desc">Preparamos toda la documentación y te acompañamos en la firma ante notario. Hasta el último paso, estamos contigo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div id="numeros" aria-label="Resultados y estadísticas Urban Grup">
+  <div class="container">
+    <div class="num-grid">
+      <div class="num-item" data-reveal data-d="1">
+        <div class="num-val" data-count="27">0</div>
+        <div class="num-label">Municipios</div>
+        <div class="num-sub">en el área de Barcelona</div>
+      </div>
+      <div class="num-item" data-reveal data-d="2">
+        <div class="num-val" data-count="15">0</div>
+        <div class="num-label">Tipos de inmueble</div>
+        <div class="num-sub">residencial, comercial e industrial</div>
+      </div>
+      <div class="num-item" data-reveal data-d="3">
+        <div class="num-val">+15</div>
+        <div class="num-label">Portales activos</div>
+        <div class="num-sub">Idealista, Fotocasa, Habitaclia…</div>
+      </div>
+      <div class="num-item" data-reveal data-d="4">
+        <div class="num-val">24h</div>
+        <div class="num-label">Tiempo de respuesta</div>
+        <div class="num-sub">para presupuesto de tasación</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" aria-label="Testimonios de clientes de Urban Grup Inmobiliaria">
+  <div class="container">
+    <div class="testi-header" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Clientes reales, resultados reales</div>
+      <h2 class="title-serif light">Lo que dicen quienes<br>ya <em>confiaron en nosotros</em></h2>
+      <p class="sub light" style="margin:0 auto;">Propietarios de L'Hospitalet, Barcelona y toda el área metropolitana que vendieron o alquilaron su piso con Urban Grup.</p>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card" data-reveal data-d="1">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Tenía el piso en venta con otra agencia durante 8 meses y nada. Llamé a Urban Grup, me hicieron la tasación en un día y en seis semanas había firmado. Lo que marca la diferencia es que realmente conocen los precios de la zona — no te ponen un precio absurdo para captarte y luego te van bajando.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MG</div>
+          <div>
+            <div class="testi-name">María González</div>
+            <div class="testi-role">Vendió piso de 3 habitaciones</div>
+          </div>
+          <div class="testi-badge">L'Hospitalet</div>
+        </div>
+      </div>
+
+      <div class="testi-card" data-reveal data-d="2">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Nunca había puesto un piso en alquiler y tenía mucho miedo de elegir mal al inquilino. Urban Grup me explicó todo el proceso, verificaron la solvencia del candidato y me dieron una tranquilidad que no esperaba. Llevo dos años con el mismo inquilino y sin ningún problema.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JP</div>
+          <div>
+            <div class="testi-name">Jordi Puig</div>
+            <div class="testi-role">Alquiló piso heredado</div>
+          </div>
+          <div class="testi-badge">Cornellà</div>
+        </div>
+      </div>
+
+      <div class="testi-card" data-reveal data-d="3">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Buscaba piso en Sabadell con un presupuesto ajustado y pensaba que sería imposible. El equipo de Urban Grup me propuso tres opciones en la primera semana. Compramos la segunda que visitamos. Rápido, profesional y sin presión en ningún momento.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AR</div>
+          <div>
+            <div class="testi-name">Ana Rodríguez</div>
+            <div class="testi-role">Compró piso de 2 habitaciones</div>
+          </div>
+          <div class="testi-badge">Sabadell</div>
+        </div>
+      </div>
+
+      <div class="testi-card" data-reveal data-d="4">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Vendí la casa de mis padres en Sant Boi. Era una operación emocionalmente complicada y Urban Grup lo entendió desde el principio. Gestionaron todo con mucha delicadeza y profesionalidad. El precio final superó mis expectativas iniciales.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RC</div>
+          <div>
+            <div class="testi-name">Roberto Camps</div>
+            <div class="testi-role">Vendió casa familiar</div>
+          </div>
+          <div class="testi-badge">Sant Boi</div>
+        </div>
+      </div>
+
+      <div class="testi-card" data-reveal data-d="5">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Tengo varias propiedades en alquiler y siempre había gestionado todo yo mismo. Desde que trabajo con Urban Grup para los nuevos contratos, el proceso es mucho más ágil. En 10 días tenían inquilino para el último piso. Muy recomendable.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">EV</div>
+          <div>
+            <div class="testi-name">Elena Viñas</div>
+            <div class="testi-role">Propietaria de varios pisos</div>
+          </div>
+          <div class="testi-badge">Barcelona</div>
+        </div>
+      </div>
+
+      <div class="testi-card" data-reveal data-d="6">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Necesitaba vender rápido por un cambio de ciudad. Me prometieron que en 60 días tendría comprador y cumplieron. La comunicación fue constante — cada visita, cada oferta, cada novedad. Nunca tuve que llamar para preguntar cómo iba.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DM</div>
+          <div>
+            <div class="testi-name">David Molina</div>
+            <div class="testi-role">Vendió piso urgente</div>
+          </div>
+          <div class="testi-badge">Castelldefels</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESA -->
+<section id="empresa" aria-label="Quiénes somos — Urban Grup Inmobiliaria">
+  <div class="container">
+    <div class="empresa-grid">
+      <div class="empresa-visual" data-reveal="left">
+        <div class="empresa-frame">
+          <div class="empresa-inner">
+            <div class="empresa-logo-big">UG</div>
+            <div class="empresa-quote">
+              <p>"Cada propiedad tiene su comprador ideal. Nuestra misión es encontrarlo al mejor precio y en el menor tiempo."</p>
+            </div>
+          </div>
+        </div>
+        <div class="empresa-float">
+          <div class="empresa-float-num">27</div>
+          <div class="empresa-float-txt">Municipios<br>cubiertos</div>
+        </div>
+      </div>
+      <div class="empresa-copy" data-reveal="right">
+        <div class="eyebrow">Quiénes somos</div>
+        <h2 class="title-serif">Urban Grup:<br>tu agencia <em>local</em> en Barcelona</h2>
+        <p class="sub">Somos una inmobiliaria especializada en el área metropolitana de Barcelona. Desde nuestra oficina en Plaza Mosén Homar, L'Hospitalet de Llobregat, damos servicio a propietarios y compradores en 27 municipios del área.</p>
+        <p class="sub">Trabajamos con todos los tipos de inmueble: desde pisos y áticos hasta locales comerciales, naves industriales y terrenos. Nuestra fortaleza es el conocimiento profundo del mercado local y la atención personalizada a cada cliente.</p>
+        <div class="empresa-values">
+          <div class="ev-item">
+            <div class="ev-icon">🎯</div>
+            <div>
+              <div class="ev-title">Especialistas en el mercado metropolitano de Barcelona</div>
+              <div class="ev-desc">Conocemos el precio real de cada barrio y municipio. No hacemos estimaciones genéricas — usamos datos reales de transacciones recientes.</div>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-icon">🔒</div>
+            <div>
+              <div class="ev-title">Transparencia y honestidad en cada operación</div>
+              <div class="ev-desc">Te decimos lo que necesitas escuchar, no lo que quieres oír. Información clara, precios reales y comunicación constante.</div>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-icon">⚡</div>
+            <div>
+              <div class="ev-title">Agilidad y capacidad de respuesta</div>
+              <div class="ev-desc">Respondemos en menos de 24 horas. Sabemos que en el mercado inmobiliario el tiempo es dinero — y lo tratamos como tal.</div>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" class="btn-primary" style="width:fit-content; margin-top:8px;">Hablar con un agente →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section id="zonas" aria-label="Municipios donde opera Urban Grup Inmobiliaria">
+  <div class="container">
+    <div class="zonas-header" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Dónde estamos</div>
+      <h2 class="title-serif light">27 municipios,<br><em>un mismo compromiso</em></h2>
+      <p class="sub light" style="margin:0 auto;">Operamos en todo el área metropolitana de Barcelona. Si tu propiedad está en alguno de estos municipios, podemos ayudarte.</p>
+    </div>
+    <div class="zonas-grid">
+      <div class="zona-pill" data-reveal data-d="1"><div class="zona-dot" style="background:var(--amber);"></div><span class="zona-name-txt">L'Hospitalet</span></div>
+      <div class="zona-pill" data-reveal data-d="1"><div class="zona-dot"></div><span class="zona-name-txt">Barcelona</span></div>
+      <div class="zona-pill" data-reveal data-d="2"><div class="zona-dot"></div><span class="zona-name-txt">Cornellà</span></div>
+      <div class="zona-pill" data-reveal data-d="2"><div class="zona-dot"></div><span class="zona-name-txt">Sabadell</span></div>
+      <div class="zona-pill" data-reveal data-d="2"><div class="zona-dot"></div><span class="zona-name-txt">Badalona</span></div>
+      <div class="zona-pill" data-reveal data-d="3"><div class="zona-dot"></div><span class="zona-name-txt">Sant Boi</span></div>
+      <div class="zona-pill" data-reveal data-d="3"><div class="zona-dot"></div><span class="zona-name-txt">Castelldefels</span></div>
+      <div class="zona-pill" data-reveal data-d="3"><div class="zona-dot"></div><span class="zona-name-txt">Esplugues</span></div>
+      <div class="zona-pill" data-reveal data-d="3"><div class="zona-dot"></div><span class="zona-name-txt">Viladecans</span></div>
+      <div class="zona-pill" data-reveal data-d="4"><div class="zona-dot"></div><span class="zona-name-txt">Sant Feliu</span></div>
+      <div class="zona-pill" data-reveal data-d="4"><div class="zona-dot"></div><span class="zona-name-txt">Molins de Rei</span></div>
+      <div class="zona-pill" data-reveal data-d="4"><div class="zona-dot"></div><span class="zona-name-txt">Pallejà</span></div>
+      <div class="zona-pill" data-reveal data-d="4"><div class="zona-dot"></div><span class="zona-name-txt">Sant Andreu</span></div>
+      <div class="zona-pill" data-reveal data-d="5"><div class="zona-dot"></div><span class="zona-name-txt">Sant Vicenç</span></div>
+      <div class="zona-pill" data-reveal data-d="5"><div class="zona-dot"></div><span class="zona-name-txt">Montcada</span></div>
+      <div class="zona-pill" data-reveal data-d="5"><div class="zona-dot"></div><span class="zona-name-txt">Castellar</span></div>
+      <div class="zona-pill" data-reveal data-d="5"><div class="zona-dot"></div><span class="zona-name-txt">Barberà</span></div>
+      <div class="zona-pill" data-reveal data-d="6"><div class="zona-dot"></div><span class="zona-name-txt">Sant Adrià</span></div>
+      <div class="zona-pill" data-reveal data-d="6"><div class="zona-dot"></div><span class="zona-name-txt">Vilanova</span></div>
+      <div class="zona-pill" data-reveal data-d="6"><div class="zona-dot"></div><span class="zona-name-txt">Calafell</span></div>
+      <div class="zona-pill" data-reveal data-d="6"><div class="zona-dot"></div><span class="zona-name-txt">Corbera</span></div>
+      <div class="zona-pill" data-reveal data-d="7"><div class="zona-dot"></div><span class="zona-name-txt">Masquefa</span></div>
+      <div class="zona-pill" data-reveal data-d="7"><div class="zona-dot"></div><span class="zona-name-txt">Torrelles</span></div>
+      <div class="zona-pill" data-reveal data-d="7"><div class="zona-dot"></div><span class="zona-name-txt">La Florida</span></div>
+      <div class="zona-pill" data-reveal data-d="7"><div class="zona-dot"></div><span class="zona-name-txt">Can Falguera</span></div>
+      <div class="zona-pill" data-reveal data-d="7"><div class="zona-dot"></div><span class="zona-name-txt">La Colònia</span></div>
+      <div class="zona-pill" data-reveal data-d="7"><div class="zona-dot"></div><span class="zona-name-txt">Riumar</span></div>
+    </div>
+    <div class="zonas-note" data-reveal>
+      <p>¿Tu municipio no aparece? <strong>Consúltanos igualmente</strong> — operamos en toda el área de Barcelona y es posible que podamos ayudarte. Llámanos al <a href="tel:935100808" style="color:var(--light-c); text-decoration:none; font-weight:700;">93 510 08 08</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div id="cta-band">
+  <div class="container">
+    <div class="cta-band-inner" data-reveal>
+      <h2 class="cta-band-title">¿Listo para vender o alquilar<br>tu propiedad <em>al mejor precio</em>?</h2>
+      <p class="cta-band-sub">Empieza con una tasación gratuita. Sin compromisos, sin letra pequeña. Un agente real te llama en menos de 24 horas con una valoración basada en el mercado actual.</p>
+      <div class="cta-band-btns">
+        <a href="#contacto" class="btn-cta-white">Solicitar tasación gratuita →</a>
+        <a href="tel:935100808" class="btn-tel-cta">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.09 6.11 19.79 19.79 0 011.05 2.49 2 2 0 013 .29h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          93 510 08 08
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto" aria-label="Contacta con Urban Grup Inmobiliaria">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto 12px;" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Hablemos</div>
+      <h2 class="title-serif light">Tu propiedad, nuestra<br><em>prioridad</em></h2>
+      <p class="sub light" style="margin:0 auto;">Rellena el formulario o llámanos directamente. Un agente especialista en tu zona te responde en menos de 24 horas.</p>
+    </div>
+    <div class="contacto-grid">
+      <div class="contacto-info" data-reveal="left">
+        <div class="ci-card">
+          <div class="ci-ico">📞</div>
+          <div>
+            <div class="ci-lbl">Teléfono</div>
+            <div class="ci-val"><a href="tel:935100808">93 510 08 08</a></div>
+          </div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ico">✉️</div>
+          <div>
+            <div class="ci-lbl">Email</div>
+            <div class="ci-val"><a href="mailto:atencioncliente@urbangrup.es">atencioncliente@urbangrup.es</a></div>
+          </div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ico">📍</div>
+          <div>
+            <div class="ci-lbl">Oficina</div>
+            <div class="ci-val">Plaza Mosén Homar, 22-24 local 7 y 8<br>08901 L'Hospitalet de Llobregat, Barcelona</div>
+          </div>
+        </div>
+        <div class="ci-card">
+          <div class="ci-ico">🕐</div>
+          <div>
+            <div class="ci-lbl">Horario de atención</div>
+            <div class="ci-val">Lunes a viernes: 9:00 – 19:00<br>Sábados: consultar disponibilidad</div>
+          </div>
+        </div>
+        <div style="background:rgba(192,122,56,.1); border:1px solid var(--border); border-radius:var(--r); padding:20px 22px;">
+          <p style="font-size:.85rem; color:rgba(255,255,255,.65); line-height:1.7;">¿Prefieres que te llamemos nosotros? Rellena el formulario y un agente especialista en tu zona se pondrá en contacto contigo <strong style="color:var(--light-c);">en menos de 24 horas.</strong></p>
+        </div>
+      </div>
+
+      <div class="contacto-form" data-reveal="right">
+        <div class="cf-title">Solicita tu tasación<br><em>gratuita</em></div>
+        <form id="contactForm" onsubmit="sendForm(event,'contactOk')">
+          <div class="cf-row" style="margin-bottom:14px;">
+            <div class="fg">
+              <label class="fl" style="color:rgba(255,255,255,.4);">Nombre</label>
+              <input type="text" class="fi" placeholder="Nombre" required>
+            </div>
+            <div class="fg">
+              <label class="fl" style="color:rgba(255,255,255,.4);">Apellidos</label>
+              <input type="text" class="fi" placeholder="Apellidos">
+            </div>
+          </div>
+          <div class="fg" style="margin-bottom:14px;">
+            <label class="fl" style="color:rgba(255,255,255,.4);">Teléfono *</label>
+            <input type="tel" class="fi" placeholder="6XX XXX XXX" required>
+          </div>
+          <div class="fg" style="margin-bottom:14px;">
+            <label class="fl" style="color:rgba(255,255,255,.4);">Email</label>
+            <input type="email" class="fi" placeholder="tu@email.com">
+          </div>
+          <div class="fg" style="margin-bottom:14px;">
+            <label class="fl" style="color:rgba(255,255,255,.4);">¿En qué podemos ayudarte?</label>
+            <select class="fsel">
+              <option value="">Selecciona una opción</option>
+              <option>Quiero vender mi piso</option>
+              <option>Quiero alquilar mi piso</option>
+              <option>Busco piso para comprar</option>
+              <option>Busco piso de alquiler</option>
+              <option>Tengo un local o nave para vender</option>
+              <option>Otra consulta</option>
+            </select>
+          </div>
+          <div class="fg" style="margin-bottom:14px;">
+            <label class="fl" style="color:rgba(255,255,255,.4);">Dirección de la propiedad (opcional)</label>
+            <input type="text" class="fi" placeholder="Calle, número, municipio">
+          </div>
+          <div class="fg" style="margin-bottom:20px;">
+            <label class="fl" style="color:rgba(255,255,255,.4);">Mensaje (opcional)</label>
+            <textarea class="fta" placeholder="Cuéntanos más sobre tu propiedad o consulta..."></textarea>
+          </div>
+          <button type="submit" class="btn-form">Enviar solicitud gratuita →</button>
+          <div class="form-ok" id="contactOk" style="margin-top:12px;">✓ Mensaje recibido. Un agente te contactará en menos de 24h.</div>
+          <p class="fn" style="margin-top:10px; color:rgba(255,255,255,.3);">Al enviar aceptas nuestra <a href="#" style="color:rgba(255,255,255,.35);">política de privacidad</a>. No compartimos tus datos.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Urban<span>Grup</span> Inmobiliaria</div>
+        <p class="footer-desc">Especialistas en compraventa y alquiler de inmuebles en L'Hospitalet de Llobregat y los 27 municipios del área metropolitana de Barcelona.</p>
+        <div class="footer-social">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="LinkedIn">in</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="#servicios">Vender tu inmueble</a></li>
+          <li><a href="#servicios">Alquilar tu inmueble</a></li>
+          <li><a href="#contacto">Tasación gratuita</a></li>
+          <li><a href="#proceso">Cómo trabajamos</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="#empresa">Quiénes somos</a></li>
+          <li><a href="#zonas">Zonas de actuación</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#">Blog inmobiliario</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="tel:935100808">93 510 08 08</a></li>
+          <li><a href="mailto:atencioncliente@urbangrup.es">atencioncliente@urbangrup.es</a></li>
+          <li><a href="#">Plaza Mosén Homar, 22-24</a></li>
+          <li><a href="#">08901 L'Hospitalet, Barcelona</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Urban Grup Inmobiliaria. Todos los derechos reservados.</div>
+      <div class="footer-legal">
+        <a href="#">Aviso legal</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT -->
+<div class="float-wrap">
+  <a href="tel:935100808" class="float-btn" id="floatBtn">
+    <div class="fp"></div>
+    93 510 08 08
+  </a>
+</div>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+const floatBtn = document.getElementById('floatBtn');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 60);
+  floatBtn.classList.toggle('show', y > 500);
+}, { passive: true });
+
+// Reveal
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('[data-reveal]').forEach(el => ro.observe(el));
+
+// Counters
+function easeOut(t) { return 1 - Math.pow(1-t, 3); }
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.count);
+    if (isNaN(target)) return;
+    const dur = 1800; let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor(easeOut(p) * target);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    co.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+
+// Form submit
+function sendForm(e, okId) {
+  e.preventDefault();
+  const ok = document.getElementById(okId);
+  if (ok) ok.style.display = 'block';
+  setTimeout(() => { e.target.reset(); if (ok) ok.style.display = 'none'; }, 5000);
+}
+
+// Mobile nav
+const hamburger = document.getElementById('hamburger');
+const mobNav = document.getElementById('mobNav');
+hamburger.addEventListener('click', () => mobNav.classList.add('open'));
+document.getElementById('mobClose').addEventListener('click', closeMob);
+function closeMob() { mobNav.classList.remove('open'); }
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
